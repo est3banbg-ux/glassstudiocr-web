@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es" class="lock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Kimberly</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: íntimo y elegante, una carta de amor que se abre con las manos
+   IDEA: un sobre sellado con un corazón; cada toque lo llena y lo abre
+   PICTURE: la foto de los dos a pantalla completa; después disco, álbum, mapa
+   COLOUR and TYPE: rosa empolvado, blanco papel, rojo vino; Playfair Display + Inter
+   LAYOUT: una sola columna de celular, secciones separadas por una rayita inclinada */
+:root{color-scheme:light;--bg:#fbf0f0;--card:#fffaf9;--ink:#2b181c;--soft:#8f757a;--wine:#a3122f;--wine2:#7c0b22;--line:#f0dcdf;--blush:#f8e0e4;--serif:"Playfair Display",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html.lock{overflow:hidden}
+body{margin:0;background:#f3e2e3;color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.app{max-width:460px;margin:0 auto;background:var(--bg);min-height:100vh;overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.lbl{display:block;font:500 11px/1.4 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+h2{font:400 26px/1.15 var(--serif);margin:8px 0 0;text-wrap:balance}
+.card{background:var(--card);border-radius:22px;box-shadow:0 1px 0 #fff inset,0 18px 40px -26px #7c0b2255,0 2px 8px -4px #7c0b221f}
+.sec{padding:8px 22px 0;text-align:center}
+.slash{width:1px;height:26px;background:var(--wine);opacity:.45;transform:rotate(32deg);margin:44px auto 36px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hsvg{fill:var(--wine)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="h" viewBox="0 0 100 92"><path d="M50 86C22 64 6 48 6 28 6 14 17 5 29 5c9 0 17 5 21 14C54 10 62 5 71 5c12 0 23 9 23 23 0 20-16 36-44 58Z"/></symbol>
+<clipPath id="hc"><path d="M50 86C22 64 6 48 6 28 6 14 17 5 29 5c9 0 17 5 21 14C54 10 62 5 71 5c12 0 23 9 23 23 0 20-16 36-44 58Z"/></clipPath>
+<radialGradient id="hg" cx=".34" cy=".26" r=".95"><stop offset="0" stop-color="#f26a82"/><stop offset=".42" stop-color="#c9183b"/><stop offset="1" stop-color="#860b23"/></radialGradient>
+</defs></svg>
+
+<style>
+.gate{position:fixed;inset:0;z-index:40;background:radial-gradient(120% 80% at 50% 0,#fff6f5 0,var(--bg) 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 26px;transition:opacity .9s ease,visibility .9s}
+.gate.off{opacity:0;visibility:hidden;pointer-events:none}
+.invite{width:min(100%,340px);padding:34px 26px 30px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.invite h1{font:400 44px/1.05 var(--serif);margin:6px 0 14px}
+.invite .rule{display:block;width:34px;height:1px;background:var(--wine);margin:0 auto 14px}
+.invite .from{margin:0 0 14px;font-weight:500}
+.invite .from svg{width:13px;height:12px;vertical-align:-1px;margin-left:3px}
+.invite .q{font:italic 400 15px/1.6 var(--serif);margin:0;color:#4a3036}
+.hint{margin:30px 0 14px;color:var(--soft);font-size:13.5px;animation:rise 1.1s .25s cubic-bezier(.2,.7,.2,1) both}
+.hbtn{width:76px;height:76px;display:grid;place-items:center;animation:beat 1.7s ease-in-out infinite}
+.hbtn svg{width:40px;height:37px;fill:none;stroke:var(--wine);stroke-width:4}
+.demo{position:absolute;bottom:18px;left:0;right:0;font-size:12px;color:var(--soft);opacity:.8}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(.98)}42%{transform:scale(1.08)}}
+</style>
+<div class="gate" id="intro">
+  <div class="invite card">
+    <span class="lbl">Tienes un regalo</span>
+    <span class="lbl" style="margin-top:22px;font-size:10px">Para</span>
+    <h1>Kimberly</h1>
+    <i class="rule"></i>
+    <p class="from">De Esteban <svg class="hsvg"><use href="#h"/></svg></p>
+    <p class="q">“Lo hice despacito y con todo el corazón. Ojalá te guste tanto como a mí me gustó hacerlo.”</p>
+  </div>
+  <p class="hint">Toca el corazón para descubrir tu regalo.</p>
+  <button class="hbtn" id="open" aria-label="Abrir el regalo"><svg viewBox="0 0 100 92"><use href="#h"/></svg></button>
+</div>
+
+<style>
+#tap{z-index:39;background:var(--bg)}
+.big{position:relative;width:210px;height:194px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.big svg{width:100%;height:100%;overflow:visible}
+.big .o{fill:none;stroke:var(--wine);stroke-width:1.1;transition:opacity .5s}
+#fill{transform:translateY(92px);transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.big .sh{opacity:0;transition:opacity .6s .5s}
+.big.pop{transform:scale(1.07)}
+#tap.full .big{transform:scale(1.16);filter:drop-shadow(0 18px 30px #a3122f55)}
+#tap.full .sh{opacity:.38}#tap.full .o{opacity:0}
+#tapmsg{margin:34px 0 0;color:var(--soft);font-size:13.5px;min-height:22px}
+.fly{position:absolute;left:50%;top:50%;width:16px;height:15px;margin:-8px;pointer-events:none;animation:fly 1.1s ease-out forwards}
+.fly svg{width:100%;height:100%}
+@keyframes fly{from{opacity:.95;transform:translate(0,0) scale(.4)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(var(--r))}}
+</style>
+<div class="gate off" id="tap">
+  <button class="big" id="bigheart" aria-label="Toca para llenar el corazón">
+    <svg viewBox="0 0 100 92"><g clip-path="url(#hc)"><rect id="fill" width="100" height="92" fill="url(#hg)"/><ellipse class="sh" cx="31" cy="25" rx="13" ry="7" fill="#fff" transform="rotate(-30 31 25)"/></g><path class="o" d="M50 86C22 64 6 48 6 28 6 14 17 5 29 5c9 0 17 5 21 14C54 10 62 5 71 5c12 0 23 9 23 23 0 20-16 36-44 58Z"/></svg>
+  </button>
+  <p id="tapmsg">Cada toque abre un pedacito del recuerdo.</p>
+</div>
+
+<div class="app">
+
+<style>
+.hero{position:relative;height:min(80svh,700px);overflow:hidden;background:#2b181c}
+.hero img{object-position:50% 40%;animation:kb 16s ease-out both;animation-play-state:paused}
+.show .hero img{animation-play-state:running}
+.hero::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#170a10e0)}
+.hero-t{position:absolute;left:0;right:0;bottom:34px;z-index:1;text-align:center;color:#fff;padding:0 20px}
+.hero-t .lbl{color:#ffffffcc;font-size:10px}
+.hero-t h1{font:400 50px/1.05 var(--serif);margin:6px 0 4px;text-shadow:0 2px 24px #0006}
+.hero-t p{font:italic 400 18px/1.3 var(--serif);margin:0 0 16px}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+</style>
+<header class="hero">
+  <img src="img/hero.jpg" alt="Kimberly y Esteban al atardecer">
+  <div class="hero-t"><span class="lbl">Para</span><h1>Kimberly</h1><p>Kimberly y Esteban</p><span class="lbl">De Esteban · 22 de diciembre de 2019</span></div>
+</header>
+
+<style>
+.song{padding-top:46px}
+.disc{position:relative;width:156px;height:156px;margin:26px auto 18px;border-radius:50%;box-shadow:0 16px 34px -16px #2b181c99,0 0 0 6px #fff,0 0 0 7px var(--line)}
+.disc img{border-radius:50%;animation:spin 14s linear infinite;animation-play-state:paused}
+.disc.on img{animation-play-state:running}
+.disc button{position:absolute;inset:0;margin:auto;width:48px;height:48px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 5px #ffffff59,0 6px 14px -4px #7c0b22;display:grid;place-items:center}
+.disc svg{width:16px;height:16px;fill:#fff}
+.disc .pa,.disc.on .pl{display:none}.disc.on .pa{display:block}
+.song h3{font:400 19px/1.2 var(--serif);margin:0 0 4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.track{display:flex;gap:12px;align-items:center;text-align:left;margin:24px 0 0;padding:10px;border-radius:16px;background:linear-gradient(135deg,#557526,#3d5a1b);color:#fff;text-decoration:none;box-shadow:0 14px 26px -18px #1d2d0c}
+.track img{flex:none;width:68px;height:68px;border-radius:10px}
+.track b{display:block;font-size:14px}.track span{display:block;font-size:12.5px;opacity:.9}
+.track .tag{display:inline-block;font-size:10px;background:#ffffff38;border-radius:3px;padding:0 5px;margin-right:5px}
+.track .go{margin-top:5px;font-weight:500}
+.track i{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.track i svg{width:12px;height:12px;fill:#3d5a1b;margin-left:2px}
+</style>
+<section class="sec song">
+  <span class="lbl rv">Nuestra canción</span>
+  <div class="disc rv" id="disc">
+    <img src="img/disc.jpg" alt="">
+    <button id="pp" aria-label="Reproducir o pausar la música de fondo"><svg class="pl" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><svg class="pa" viewBox="0 0 16 16"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg></button>
+  </div>
+  <h3 class="rv">Desde que te tengo</h3>
+  <span class="lbl rv" style="font-size:10px">Carín León</span>
+  <a class="track rv" href="https://open.spotify.com/search/Desde%20Que%20Te%20Tengo%20Car%C3%ADn%20Le%C3%B3n">
+    <img src="img/disc.jpg" alt="">
+    <div><b>Desde que te tengo</b><span>Carín León</span><span class="go">＋ Escuchar en Spotify</span></div>
+    <i><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></i>
+  </a>
+  <p class="rv" style="margin:12px 0 0;font-size:12px;color:var(--soft)">El disco pone una melodía de fondo; nuestra canción se abre en Spotify.</p>
+</section>
+<div class="slash"></div>
+
+<style>
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -22px 0;padding:0 22px 6px;scroll-padding:0 22px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.ph{position:relative;flex:0 0 82%;aspect-ratio:3/4.3;margin:0;border-radius:30px;overflow:hidden;scroll-snap-align:center;box-shadow:0 20px 34px -24px #2b181c}
+.ph span{position:absolute;top:12px;right:12px;font:500 11px/1 Inter;color:#fff;background:#0000004d;backdrop-filter:blur(6px);border-radius:99px;padding:5px 8px}
+.dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:18px}
+.dots i{width:5px;height:5px;border-radius:9px;background:#dcc3c7;transition:width .3s,background .3s}
+.dots i.on{width:16px;background:var(--wine)}
+.dots button{width:44px;height:44px;color:var(--soft);font-size:20px;line-height:1}
+</style>
+<section class="sec">
+  <span class="lbl rv">Galería</span>
+  <h2 class="rv">Momentos que no se borran</h2>
+  <div class="gal rv" id="gal"></div>
+  <div class="dots rv" id="dots"></div>
+</section>
+<div class="slash"></div>
+
+<style>
+.letter{text-align:left;padding-inline:26px}
+.letter p{font:italic 400 16.5px/1.78 var(--serif);margin:0 0 20px;color:#3a2228}
+.letter .lbl{margin-bottom:22px}
+.letter .sig{margin:26px 0 6px;font-size:19px}
+.letter .sig svg{width:15px;height:14px;vertical-align:-1px}
+</style>
+<section class="sec letter">
+  <span class="lbl rv">Carta</span>
+  <p class="rv">Kimberly, mi amor:</p>
+  <p class="rv">Quise regalarte algo que no se envuelve: un lugar donde quepa un poquito de todo lo que hemos vivido.</p>
+  <p class="rv">Desde aquel 22 de diciembre mi vida tiene otro ritmo. Hemos sumado kilómetros en moto, Navidades abrazados, selfis mal encuadradas y un montón de días normales que contigo terminaron siendo los mejores.</p>
+  <p class="rv">Todavía me acuerdo de los girasoles y del muelle frente al lago, y de los nervios con los que te hice la pregunta más importante de mi vida. Que me dijeras que sí sigue siendo mi recuerdo favorito.</p>
+  <p class="rv">Hoy te digo esposa y todavía me parece mentira la suerte que tengo.</p>
+  <p class="rv">Gracias por quedarte, por reírte conmigo y por hacer de cualquier lugar nuestra casa. Lo que venga, que nos agarre juntos.</p>
+  <p class="rv sig">Con todo mi amor,<br>Esteban <svg class="hsvg"><use href="#h"/></svg></p>
+  <span class="lbl rv" style="font-size:10px">— Esteban</span>
+</section>
+<div class="slash"></div>
+
+<style>
+.days{margin:22px auto 16px;padding:20px 30px 18px;width:max-content;max-width:100%;border-radius:26px}
+.days b{display:block;font:500 46px/1 var(--serif);color:var(--wine);font-variant-numeric:lining-nums tabular-nums}
+.days .lbl{margin:8px 0 4px;font-size:10px;color:var(--ink)}
+.days small{font-size:12px;color:var(--soft)}
+.origin{display:flex;justify-content:center;align-items:center;gap:6px;margin:0 0 26px;font-size:13px}
+.origin svg,.addr svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
+.tl{list-style:none;margin:0 0 0 5px;padding:0 0 0 18px;border-left:1px solid #e7cdd2;text-align:left}
+.tl li{position:relative;margin-bottom:16px}
+.tl li::before{content:"";position:absolute;left:-22px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 4px var(--bg)}
+.ev{display:flex;gap:12px;padding:16px 16px 16px 14px}
+.ev img{flex:none;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
+.ev .dt{display:flex;align-items:center;gap:6px;font:500 10px/1.3 Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.ev .dt svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.5}
+.ev h3{font:500 17px/1.25 var(--serif);margin:5px 0 5px}
+.ev p{margin:0;font-size:13px;line-height:1.55;color:#5b4347}
+</style>
+<section class="sec">
+  <span class="lbl rv">Recuerdos</span>
+  <h2 class="rv">Nuestra línea del tiempo</h2>
+  <div class="days card rv"><b id="days">0</b><span class="lbl">Días juntos</span><small>desde el 22 de diciembre de 2019</small></div>
+  <p class="origin rv"><svg viewBox="0 0 16 16"><path d="M8 14.5S3 10 3 6.5a5 5 0 0 1 10 0C13 10 8 14.5 8 14.5Z"/><circle cx="8" cy="6.5" r="1.7"/></svg>Todo empezó un 22 de diciembre</p>
+  <ol class="tl" id="tl"></ol>
+</section>
+
+<style>
+.closing{margin-top:54px;text-align:center}
+.cimg{height:470px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}.cimg img{object-position:50% 22%}
+.ctext{position:relative;margin-top:-34px;padding:0 24px}
+.ctext svg{width:20px;height:18px;fill:#1c0f12}
+.ctext h2{font-size:30px;margin:10px 0 10px}
+.ctext p{font:italic 400 16px/1.5 var(--serif);margin:0 0 14px;color:#5b4347}
+</style>
+<section class="closing">
+  <div class="cimg"><img src="img/p06.jpg" alt="Kimberly y Esteban tomados de la mano"></div>
+  <div class="ctext rv"><svg><use href="#h"/></svg><h2>Kimberly y Esteban</h2><p>Para Kimberly, con todo mi cariño.</p><span class="lbl" style="font-size:10px">— Esteban</span></div>
+</section>
+<div class="slash"></div>
+
+<style>
+.last{padding:30px 22px 34px}
+.last .hc{width:46px;height:46px;border-radius:50%;background:var(--blush);display:grid;place-items:center;margin:0 auto 16px;animation:beat 1.7s ease-in-out infinite}
+.last .hc svg{width:17px;height:16px}
+.last h2{font-size:23px;letter-spacing:.04em;text-transform:uppercase}
+.last p{margin:10px 0 0;font-size:13.5px;color:#5b4347}
+.last p+p{font:italic 400 15.5px/1.5 var(--serif);margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:22px;min-height:48px;padding:0 26px;border-radius:99px;background:linear-gradient(#b5173a,#8f0d27);color:#fff;font-weight:500;font-size:14px;box-shadow:0 14px 24px -12px var(--wine),0 1px 0 #ffffff55 inset;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:13px;height:12px;fill:#fff}
+footer{padding:34px 20px 46px;text-align:center}
+</style>
+<section class="sec">
+  <div class="last card rv">
+    <div class="hc"><svg class="hsvg"><use href="#h"/></svg></div>
+    <h2>Una última sorpresa</h2>
+    <p>Pensabas que el regalo había terminado…</p>
+    <p>Pero todavía tengo algo guardado para ti.</p>
+    <button class="btn" id="go">Descubrir la sorpresa <svg><use href="#h"/></svg></button>
+  </div>
+</section>
+<footer><span class="lbl" style="font-size:10px">Hecho con cariño, solo para ti</span></footer>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;padding:76px 22px 40px;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .45s,transform .45s,visibility .45s}
+.modal.open{opacity:1;visibility:visible;transform:none}
+.modal>div{max-width:416px;margin:0 auto}
+.qx{position:absolute;top:18px;right:14px;width:44px;height:44px;font-size:24px;color:var(--soft)}
+.qintro{text-align:center;font-size:13px;color:#5b4347;max-width:30ch;margin:0 auto 14px}
+.qdots{display:flex;justify-content:center;gap:5px;margin-bottom:26px}
+.qdots i{width:5px;height:5px;border-radius:9px;background:#dcc3c7;transition:all .3s}
+.qdots i.on{width:16px;background:var(--wine)}.qdots i.ok{background:var(--wine)}
+.qcard{padding:22px 18px 18px;animation:rise .5s both}
+.qcard .lbl{font-size:10px}
+.qcard h3{font:400 20px/1.3 var(--serif);margin:10px 0 16px}
+.opt{display:block;width:100%;text-align:left;min-height:46px;padding:11px 16px;margin-top:8px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13.5px;transition:background .25s,color .25s,border-color .25s}
+.opt.ok{background:linear-gradient(#b5173a,#8f0d27);border-color:transparent;color:#fff}
+.opt.no{animation:shake .4s;border-color:#d9a3ad;color:var(--soft)}
+@keyframes shake{20%{transform:translateX(-6px)}50%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.yes{position:relative;height:60px;margin:14px 0 0;text-align:center;font:500 18px/60px var(--serif);color:var(--wine);opacity:0}
+.yes.in{opacity:1;animation:rise .4s backwards}
+.yes svg{width:14px;height:13px;vertical-align:-1px}
+.yes i{position:absolute;left:calc(50% - 18px);top:6px;width:7px;height:7px;animation:up 1s ease-out both}
+.yes i:nth-child(2){left:calc(50% - 6px);top:0;animation-delay:.12s}.yes i:nth-child(3){left:calc(50% + 5px);top:5px;animation-delay:.22s}
+.yes i svg{display:block;width:100%;height:100%}
+@keyframes up{from{opacity:0;transform:translateY(12px) scale(.5)}60%{opacity:1}to{opacity:0;transform:translateY(-10px) scale(1.1)}}
+#prize{text-align:center;padding-top:8vh}
+.ticket{position:relative;padding:30px 22px 26px;border-radius:14px;background:#fff8f6;border:1.5px dashed #cf8e9a;box-shadow:0 22px 40px -28px var(--wine);animation:tk .9s cubic-bezier(.2,1.3,.4,1) both}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg);border:1.5px dashed #cf8e9a}
+.ticket::before{left:-10px}.ticket::after{right:-10px}
+.ticket>svg{width:18px;height:18px;fill:none;stroke:var(--wine);stroke-width:1.5;stroke-linecap:round}
+.ticket .lbl{font-size:10px;margin:8px 0 12px}
+.ticket b{display:block;font:500 21px/1.3 var(--serif);letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+.ticket small{display:block;margin-top:14px;font-size:10px;letter-spacing:.3em;color:var(--soft)}
+@keyframes tk{from{opacity:0;transform:translateY(30px) rotate(-4deg) scale(.9)}}
+.ghost{margin-top:26px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:#fffaf9;font-size:13px}
+.rain{position:fixed;top:-30px;z-index:70;pointer-events:none;animation:rain linear forwards}
+.rain svg{display:block;width:100%;height:100%}
+@keyframes rain{to{transform:translateY(112vh) rotate(var(--r))}}
+</style>
+<div class="modal" id="quiz" role="dialog" aria-modal="true" aria-label="La última sorpresa">
+  <button class="qx" id="qx" aria-label="Cerrar">×</button>
+  <div id="qplay">
+    <p class="qintro">Antes de la sorpresa, tres preguntas sobre nosotros. A ver cuánto te acuerdas.</p>
+    <div class="qdots" id="qdots"></div>
+    <div id="qbox"></div>
+    <p class="yes" id="yes"></p>
+  </div>
+  <div id="prize" hidden>
+    <div class="ticket">
+      <svg viewBox="0 0 18 18"><circle cx="4.5" cy="4.5" r="2.3"/><circle cx="4.5" cy="13.5" r="2.3"/><path d="M6.3 6l9.2 8M6.3 12l9.2-8"/></svg>
+      <span class="lbl">Vale especial</span>
+      <b>Una cita sorpresa, el día que tú elijas</b>
+      <small>— ESTEBAN</small>
+    </div>
+    <button class="ghost" id="back">Volver al regalo</button>
+  </div>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const H='<svg class="hsvg" viewBox="0 0 100 92"><use href="#h"/></svg>';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* música y nota de voz */
+const song=new Audio('audio/cancion.mp3');song.loop=true;song.volume=.5;
+const disc=$('#disc');
+const setSong=on=>{if(on){const p=song.play();if(p)p.then(()=>disc.classList.add('on')).catch(()=>{})}else{song.pause();disc.classList.remove('on')}};
+$('#pp').onclick=()=>setSong(song.paused);
+
+/* entrada: sobre -> corazón que se llena */
+const intro=$('#intro'),tap=$('#tap'),big=$('#bigheart'),fill=$('#fill');
+$('#open').onclick=()=>{intro.classList.add('off');tap.classList.remove('off')};
+const msgs=['Otra vez…','Una más y se abre…','Para ti, con todo mi amor.'];
+let lvl=0;
+const burst=n=>{for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fly';const a=Math.random()*6.28,d=90+Math.random()*90;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d-40+'px');s.style.setProperty('--r',(Math.random()*80-40)+'deg');s.innerHTML=H;big.appendChild(s);setTimeout(()=>s.remove(),1200)}};
+big.onclick=()=>{if(lvl>=3)return;lvl++;fill.style.transform=`translateY(${92-92*lvl/3}px)`;$('#tapmsg').textContent=msgs[lvl-1];
+  big.classList.add('pop');setTimeout(()=>big.classList.remove('pop'),220);if(!reduce)burst(lvl*4);
+  if(lvl===3){setSong(true);setTimeout(()=>tap.classList.add('full'),650);
+    setTimeout(()=>{tap.classList.add('off');document.documentElement.classList.remove('lock');document.body.classList.add('show');scrollTo(0,0)},1900)}};
+
+/* galería */
+const gal=$('#gal'),ph=[['p09','Con el ramo de girasoles frente al lago'],['p10g','El momento de la propuesta en el muelle'],['p12','De blanco al atardecer'],['p06','Tomados de la mano'],['p01','Un día de sol'],['p03','De gala los dos'],['p04','Con los cascos, en la moto'],['p05','Navidad abrazados'],['p07','Una noche de luces'],['p02','Sonrisas de chaqueta negra'],['p08','Una selfi de noche'],['p11','Abrazo frente al espejo']],N=ph.length,alts=ph;
+gal.innerHTML=ph.map(([f,a],i)=>`<figure class="ph"><img src="img/${f}.jpg" alt="${a}" loading="lazy"><span>${i+1}/${N}</span></figure>`).join('');
+const dots=$('#dots');dots.innerHTML='<button id="gp" aria-label="Foto anterior">‹</button>'+alts.map(()=>'<i></i>').join('')+'<button id="gn" aria-label="Foto siguiente">›</button>';
+const phs=$$('.ph',gal),di=$$('i',dots);let gi=0;
+const cur=()=>{const c=gal.scrollLeft+gal.clientWidth/2;let b=0,bd=1e9;phs.forEach((p,i)=>{const d=Math.abs(p.offsetLeft-gal.offsetLeft+p.offsetWidth/2-c);if(d<bd){bd=d;b=i}});return b};
+const mark=()=>{gi=cur();di.forEach((d,i)=>d.classList.toggle('on',i===gi))};mark();
+const goto=i=>{i=Math.max(0,Math.min(N-1,i));gal.scrollTo({left:phs[i].offsetLeft-gal.offsetLeft-(gal.clientWidth-phs[i].offsetWidth)/2,behavior:reduce?'auto':'smooth'})};
+gal.addEventListener('scroll',mark,{passive:true});
+$('#gp').onclick=()=>goto(gi-1);$('#gn').onclick=()=>goto(gi+1);
+gal.tabIndex=0;gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')goto(gi-1);if(e.key==='ArrowRight')goto(gi+1)});
+
+/* línea del tiempo */
+const cal='<svg viewBox="0 0 12 12"><rect x="1.5" y="2.5" width="9" height="8" rx="1.5"/><path d="M1.5 5h9M4 1.2v2.4M8 1.2v2.4"/></svg>';
+const tl=[['22 de diciembre de 2019','Donde empezó todo','El día que empezó nuestra historia. Desde entonces, todo lo bueno lleva tu nombre.','p02'],
+['En carretera','Kilómetros juntos','Dos cascos, una moto y cualquier excusa para salir a rodar contigo.','p04'],
+['Diciembre','Nuestras Navidades','Abrazos apretados, risas y la mejor compañía para cerrar cada año.','p05'],
+['Frente al lago','La gran pregunta','Girasoles, un corazón de velitas en el muelle y un anillo. Y dijiste que sí.','p10'],
+['Al atardecer','El día más bonito','Tú de blanco, el cielo encendido y yo sabiendo que no quería estar en ningún otro lugar.','p12']];
+$('#tl').innerHTML=tl.map(([d,t,p,im])=>`<li class="rv"><div class="ev card"><img src="img/${im}.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div><span class="dt">${cal}${d}</span><h3>${t}</h3><p>${p}</p></div></div></li>`).join('');
+const start=new Date(2019,11,22),now=new Date(),total=Math.max(0,Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5));
+const dEl=$('#days');dEl.textContent=total;
+const countUp=()=>{if(reduce)return;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1800),e=1-(1-k)**3;dEl.textContent=Math.round(total*e);if(k<1)requestAnimationFrame(f)};dEl.textContent='0';requestAnimationFrame(f)};
+
+/* última sorpresa */
+const qs=[['¿Qué día empezó nuestra historia?',['12 de diciembre de 2019','22 de diciembre de 2019','22 de noviembre de 2019'],1],
+['¿Dónde te hice la gran pregunta?',['Frente a un lago','En la playa','En un mirador'],0],
+['¿Qué flores había ese día?',['Rosas','Tulipanes','Girasoles'],2]];
+const quiz=$('#quiz'),qbox=$('#qbox'),yes=$('#yes'),qd=$('#qdots');let qi=0,busy=false;
+const rain=()=>{if(reduce)return;for(let i=0;i<34;i++){const s=document.createElement('span'),z=10+Math.random()*16;s.className='rain';s.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z*.92}px;opacity:${.35+Math.random()*.6};animation-duration:${2.6+Math.random()*2.6}s;animation-delay:${Math.random()*1.4}s`;s.style.setProperty('--r',(Math.random()*240-120)+'deg');s.innerHTML=H;document.body.appendChild(s);setTimeout(()=>s.remove(),7000)}};
+const ask=()=>{const [q,o]=qs[qi];qd.innerHTML=qs.map((_,i)=>`<i class="${i===qi?'on':i<qi?'ok':''}"></i>`).join('');yes.className='yes';yes.innerHTML='';
+  qbox.innerHTML=`<div class="qcard card"><span class="lbl">Pregunta ${qi+1} de ${qs.length}</span><h3>${q}</h3>${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')}</div>`;busy=false};
+qbox.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||busy)return;
+  if(+b.dataset.i===qs[qi][2]){busy=true;b.classList.add('ok');yes.innerHTML=`<i>${H}</i><i>${H}</i><i>${H}</i>¡Sí! ${H}`;yes.className='yes in';
+    setTimeout(()=>{qi++;if(qi<qs.length)ask();else{$('#qplay').hidden=true;$('#prize').hidden=false;rain()}},1300)}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');yes.textContent='Casi… prueba otra vez';yes.className='yes in'}});
+const openQ=()=>{qi=0;$('#qplay').hidden=false;$('#prize').hidden=true;ask();quiz.classList.add('open');document.documentElement.classList.add('lock');$('#qx').focus()};
+const closeQ=()=>{quiz.classList.remove('open');document.documentElement.classList.remove('lock');$('#go').focus()};
+$('#go').onclick=openQ;$('#qx').onclick=closeQ;$('#back').onclick=closeQ;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&quiz.classList.contains('open'))closeQ()});
+
+/* aparición al bajar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.contains(dEl))countUp();io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
