@@ -145,8 +145,7 @@ h2{font:400 26px/1.15 var(--serif);margin:8px 0 0;text-wrap:balance}
 .ph{position:relative;flex:0 0 82%;aspect-ratio:3/4.3;margin:0;border-radius:30px;overflow:hidden;scroll-snap-align:center;box-shadow:0 20px 34px -24px #2b181c}
 .ph span{position:absolute;top:12px;right:12px;font:500 11px/1 Inter;color:#fff;background:#0000004d;backdrop-filter:blur(6px);border-radius:99px;padding:5px 8px}
 .dots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:18px}
-.dots i{width:5px;height:5px;border-radius:9px;background:#dcc3c7;transition:width .3s,background .3s}
-.dots i.on{width:16px;background:var(--wine)}
+.dots span{min-width:72px;text-align:center;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .dots button{width:44px;height:44px;color:var(--soft);font-size:20px;line-height:1}
 </style>
 <section class="sec">
@@ -339,12 +338,15 @@ big.onclick=()=>{if(lvl>=3)return;lvl++;if(!playing&&!userPaused)setSong(true);f
     setTimeout(()=>{tap.classList.add('off');document.documentElement.classList.remove('lock');document.body.classList.add('show');scrollTo(0,0)},1900)}};
 
 /* galería */
-const gal=$('#gal'),ph=[['p09','Con el ramo de girasoles frente al lago'],['p10g','El momento de la propuesta en el muelle'],['p12','De blanco al atardecer'],['p06','Tomados de la mano'],['p01','Un día de sol'],['p03','De gala los dos'],['p04','Con los cascos, en la moto'],['p05','Navidad abrazados'],['p07','Una noche de luces'],['p02','Sonrisas de chaqueta negra'],['p08','Una selfi de noche'],['p11','Abrazo frente al espejo']],N=ph.length,alts=ph;
+const gal=$('#gal'),ph=[['p09','Con el ramo de girasoles frente al lago'],['q12','El momento de ponerte el anillo en el muelle'],['p10g','La propuesta en el muelle'],['q10','Tú con los girasoles y el anillo'],['q11','Enseñando el anillo'],['q13','Dijiste que sí'],['q14','Los dos frente al lago'],
+['p12','De blanco al atardecer'],['q05','El beso del día de la boda'],['p03','De gala los dos'],
+['p01','Un día de sol'],['q08','Tú de amarillo, yo de sombrero'],['q19','Un día de playa'],['q20','Tu cabeza en mi hombro'],['q15','Paseo entre los árboles'],['q16','Un beso en el bosque'],['q17','La casa vieja de los mosaicos'],['q09','Juntos en el estadio'],['q04','Pizza y refrescos'],['p04','Con los cascos, en la moto'],['p07','Una noche de luces'],
+['p06','Tomados de la mano'],['p05','Navidad abrazados'],['q18','Sonrisas en casa'],['q06','En la sala, junto a la pecera'],['q07','Una salida de noche'],['p02','Sonrisas de chaqueta negra'],['p08','Una selfi de noche'],['p11','Abrazo frente al espejo'],['q01','Tú con una bebé en brazos'],['q03','Mensajes guardados en un frasco']],N=ph.length,alts=ph;
 gal.innerHTML=ph.map(([f,a],i)=>`<figure class="ph"><img src="img/${f}.jpg" alt="${a}" loading="lazy"><span>${i+1}/${N}</span></figure>`).join('');
-const dots=$('#dots');dots.innerHTML='<button id="gp" aria-label="Foto anterior">‹</button>'+alts.map(()=>'<i></i>').join('')+'<button id="gn" aria-label="Foto siguiente">›</button>';
-const phs=$$('.ph',gal),di=$$('i',dots);let gi=0;
+const dots=$('#dots');dots.innerHTML='<button id="gp" aria-label="Foto anterior">‹</button><span id="gc" aria-live="polite">1 de '+N+'</span><button id="gn" aria-label="Foto siguiente">›</button>';
+const phs=$$('.ph',gal),gc=$('#gc');let gi=0;
 const cur=()=>{const c=gal.scrollLeft+gal.clientWidth/2;let b=0,bd=1e9;phs.forEach((p,i)=>{const d=Math.abs(p.offsetLeft-gal.offsetLeft+p.offsetWidth/2-c);if(d<bd){bd=d;b=i}});return b};
-const mark=()=>{gi=cur();di.forEach((d,i)=>d.classList.toggle('on',i===gi))};mark();
+const mark=()=>{gi=cur();gc.textContent=(gi+1)+' de '+N};mark();
 const goto=i=>{i=Math.max(0,Math.min(N-1,i));gal.scrollTo({left:phs[i].offsetLeft-gal.offsetLeft-(gal.clientWidth-phs[i].offsetWidth)/2,behavior:reduce?'auto':'smooth'})};
 gal.addEventListener('scroll',mark,{passive:true});
 $('#gp').onclick=()=>goto(gi-1);$('#gn').onclick=()=>goto(gi+1);
@@ -356,7 +358,7 @@ const tl=[['22 de diciembre de 2019','Donde empezó todo','El día que empezó n
 ['En carretera','Kilómetros juntos','Dos cascos, una moto y cualquier excusa para salir a rodar contigo.','p04'],
 ['Diciembre','Nuestras Navidades','Abrazos apretados, risas y la mejor compañía para cerrar cada año.','p05'],
 ['Frente al lago','La gran pregunta','Girasoles, un corazón de velitas en el muelle y un anillo. Y dijiste que sí.','p10'],
-['Al atardecer','El día más bonito','Tú de blanco, el cielo encendido y yo sabiendo que no quería estar en ningún otro lugar.','p12']];
+['22 de agosto de 2026','Nos casamos','Tú de blanco, girasoles alrededor y el cielo encendido. Otro 22 para nuestra historia.','p12']];
 $('#tl').innerHTML=tl.map(([d,t,p,im])=>`<li class="rv"><div class="ev card"><img src="img/${im}.jpg" alt="" loading="lazy" style="object-position:50% 30%"><div><span class="dt">${cal}${d}</span><h3>${t}</h3><p>${p}</p></div></div></li>`).join('');
 const start=new Date(2019,11,22),now=new Date(),total=Math.max(0,Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5));
 const dEl=$('#days');dEl.textContent=total;
