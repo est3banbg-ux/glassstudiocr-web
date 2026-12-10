@@ -263,7 +263,21 @@ footer{padding:34px 20px 46px;text-align:center}
 .yes i:nth-child(2){left:calc(50% - 6px);top:0;animation-delay:.12s}.yes i:nth-child(3){left:calc(50% + 5px);top:5px;animation-delay:.22s}
 .yes i svg{display:block;width:100%;height:100%}
 @keyframes up{from{opacity:0;transform:translateY(12px) scale(.5)}60%{opacity:1}to{opacity:0;transform:translateY(-10px) scale(1.1)}}
-#prize{text-align:center;padding-top:8vh}
+#prize{text-align:center;padding-top:2vh}
+#prize h3{font:400 26px/1.15 var(--serif);margin:6px 0 6px}
+#prize>p{margin:0 auto;max-width:30ch;font-size:13.5px;color:#5b4347}
+.vales{display:flex;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:26px 22px 34px;scroll-padding:0 22px;scrollbar-width:none}
+.vales::-webkit-scrollbar{display:none}
+.vales .ticket{flex:0 0 84%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center}
+.ticket p{margin:12px 0 0;font-size:13.5px;line-height:1.55;color:#5b4347;text-wrap:pretty}
+.ticket .ft{margin-top:auto;padding-top:18px;min-height:62px;display:flex;align-items:flex-end;justify-content:center}
+.use{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:linear-gradient(#b5173a,#8f0d27);color:#fff;text-decoration:none;font-size:13.5px;font-weight:500;box-shadow:0 10px 18px -10px var(--wine)}
+.used{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px 8px;font-size:13px;font-weight:500;color:var(--wine)}
+.undo{min-height:44px;font-size:12px;color:var(--soft);text-decoration:underline}
+.vdots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:-14px}
+.vdots i{width:5px;height:5px;border-radius:9px;background:#dcc3c7;transition:width .3s,background .3s}
+.vdots i.on{width:16px;background:var(--wine)}
+.vdots button{width:44px;height:44px;color:var(--soft);font-size:20px;line-height:1}
 .ticket{position:relative;padding:30px 22px 26px;border-radius:14px;background:#fff8f6;border:1.5px dashed #cf8e9a;box-shadow:0 22px 40px -28px var(--wine);animation:tk .9s cubic-bezier(.2,1.3,.4,1) both}
 .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg);border:1.5px dashed #cf8e9a}
 .ticket::before{left:-10px}.ticket::after{right:-10px}
@@ -286,12 +300,11 @@ footer{padding:34px 20px 46px;text-align:center}
     <p class="yes" id="yes"></p>
   </div>
   <div id="prize" hidden>
-    <div class="ticket">
-      <svg viewBox="0 0 18 18"><circle cx="4.5" cy="4.5" r="2.3"/><circle cx="4.5" cy="13.5" r="2.3"/><path d="M6.3 6l9.2 8M6.3 12l9.2-8"/></svg>
-      <span class="lbl">Vale especial</span>
-      <b>Una cita sorpresa, el día que tú elijas</b>
-      <small>— ESTEBAN</small>
-    </div>
+    <span class="lbl">Tu sorpresa</span>
+    <h3>Tus 7 vales</h3>
+    <p>Uno por cada año juntos. Desliza para verlos y canjéalos cuando quieras.</p>
+    <div class="vales" id="vales"></div>
+    <div class="vdots" id="vdots"></div>
     <button class="ghost" id="back">Volver al regalo</button>
   </div>
 </div>
@@ -359,8 +372,32 @@ const ask=()=>{const [q,o]=qs[qi];qd.innerHTML=qs.map((_,i)=>`<i class="${i===qi
   qbox.innerHTML=`<div class="qcard card"><span class="lbl">Pregunta ${qi+1} de ${qs.length}</span><h3>${q}</h3>${o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')}</div>`;busy=false};
 qbox.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||busy)return;
   if(+b.dataset.i===qs[qi][2]){busy=true;b.classList.add('ok');yes.innerHTML=`<i>${H}</i><i>${H}</i><i>${H}</i>¡Sí! ${H}`;yes.className='yes in';
-    setTimeout(()=>{qi++;if(qi<qs.length)ask();else{$('#qplay').hidden=true;$('#prize').hidden=false;rain()}},1300)}
+    setTimeout(()=>{qi++;if(qi<qs.length)ask();else{$('#qplay').hidden=true;$('#prize').hidden=false;vbox.scrollLeft=0;vmark();rain()}},1300)}
   else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');yes.textContent='Casi… prueba otra vez';yes.className='yes in'}});
+/* vales */
+const SC='<svg viewBox="0 0 18 18"><circle cx="4.5" cy="4.5" r="2.3"/><circle cx="4.5" cy="13.5" r="2.3"/><path d="M6.3 6l9.2 8M6.3 12l9.2-8"/></svg>';
+const vales=[['Un domingo de paseo','Un domingo solo para los dos. Tú eliges a dónde vamos y yo invito el almuerzo.'],
+['Una cita sorpresa','Yo planeo todo, tú solo eliges el día. No te digo a dónde vamos hasta que lleguemos.'],
+['Desayuno en la cama','Te lo llevo calientito, con el café como te gusta, y no te levantas hasta terminar.'],
+['Tarde de película','Cobijas, palomitas y la película que tú escojas, aunque sea una que ya vimos cinco veces.'],
+['Tú mandas por un día','Un día entero en el que decides todo: qué comemos, qué vemos y a dónde vamos. Yo solo digo que sí.'],
+['Comodín','Ganas una discusión, la que quieras, sin derecho a réplica.'],
+['Una noche deliciosa','Velitas, masajito y lo que venga después… sin celulares y sin prisa. Tú ya sabes de qué hablo.']];
+const VK='kim-vales';let used={};try{used=JSON.parse(localStorage.getItem(VK)||'{}')||{}}catch(e){}
+const vsave=()=>{try{localStorage.setItem(VK,JSON.stringify(used))}catch(e){}};
+const wa=t=>'https://wa.me/?text='+encodeURIComponent('Mi amor, quiero canjear mi vale: '+t+' ♥');
+const foot=i=>used[i]?`<span class="used">Canjeado el ${used[i]} ♥<button class="undo" data-i="${i}">Deshacer</button></span>`:`<a class="use" data-i="${i}" href="${wa(vales[i][0])}" target="_blank" rel="noopener">Canjear por WhatsApp</a>`;
+const vbox=$('#vales'),vd=$('#vdots');
+vbox.innerHTML=vales.map(([t,d],i)=>`<div class="ticket">${SC}<span class="lbl">Vale ${i+1} de ${vales.length}</span><b>${t}</b><p>${d}</p><small>— ESTEBAN</small><div class="ft">${foot(i)}</div></div>`).join('');
+vd.innerHTML='<button id="vp" aria-label="Vale anterior">‹</button>'+vales.map(()=>'<i></i>').join('')+'<button id="vn" aria-label="Vale siguiente">›</button>';
+const tks=$$('.ticket',vbox),vdi=$$('i',vd);let vi=0;
+const vcur=()=>{const c=vbox.scrollLeft+vbox.clientWidth/2;let b=0,bd=1e9;tks.forEach((t,i)=>{const d=Math.abs(t.offsetLeft-vbox.offsetLeft+t.offsetWidth/2-c);if(d<bd){bd=d;b=i}});return b};
+const vmark=()=>{vi=vcur();vdi.forEach((d,i)=>d.classList.toggle('on',i===vi))};
+const vgo=i=>{i=Math.max(0,Math.min(tks.length-1,i));const t=tks[i];vbox.scrollTo({left:t.offsetLeft-vbox.offsetLeft-(vbox.clientWidth-t.offsetWidth)/2,behavior:reduce?'auto':'smooth'})};
+vbox.addEventListener('scroll',vmark,{passive:true});$('#vp').onclick=()=>vgo(vi-1);$('#vn').onclick=()=>vgo(vi+1);
+vbox.addEventListener('click',e=>{const u=e.target.closest('.use'),x=e.target.closest('.undo');
+  if(u){const i=+u.dataset.i;used[i]=new Date().toLocaleDateString('es-CR',{day:'numeric',month:'long'});vsave();setTimeout(()=>{tks[i].querySelector('.ft').innerHTML=foot(i)},400)}
+  if(x){const i=+x.dataset.i;delete used[i];vsave();tks[i].querySelector('.ft').innerHTML=foot(i)}});
 const openQ=()=>{qi=0;$('#qplay').hidden=false;$('#prize').hidden=true;ask();quiz.classList.add('open');document.documentElement.classList.add('lock');$('#qx').focus()};
 const closeQ=()=>{quiz.classList.remove('open');document.documentElement.classList.remove('lock');$('#go').focus()};
 $('#go').onclick=openQ;$('#qx').onclick=closeQ;$('#back').onclick=closeQ;
