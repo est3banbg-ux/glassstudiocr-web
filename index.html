@@ -52,7 +52,7 @@
     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Protección cerámica para vidrios", "url": "https://glassstudiocr.com/proteccion-ceramica-vidrios/"}}
   ]},
   "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "06:00", "closes": "16:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:00", "closes": "16:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "15:00"}
   ]
 }
@@ -448,7 +448,7 @@ footer a{text-decoration:none}
   <section class="hero">
     <div class="wrap">
       <div class="hero-in">
-        <span class="status" id="status"><span class="dot"></span><span id="status-t">Lun a sáb 6 am – 4 pm · Dom 8 am – 3 pm</span></span>
+        <span class="status" id="status"><span class="dot"></span><span id="status-t">Lun a sáb 8 am – 4 pm · Dom 8 am – 3 pm</span></span>
         <h1><span class="dim">No cambiés tu parabrisas.</span><span class="hl" data-hl><b></b><span>Restauralo.</span><b></b></span></h1>
         <p class="sub">Quitamos gota seca, lluvia ácida, hongos y micro rayones de tus vidrios y focos. Vamos a tu casa o trabajo y lo dejamos como de fábrica.</p>
         <a class="trust" href="#trabajos"><span class="tr-av"><img src="trabajos/mini-cybertruck.webp" alt="" width="56" height="56"><img src="trabajos/mini-porsche.webp" alt="" width="56" height="56"><img src="trabajos/mini-raptor.webp" alt="" width="56" height="56"><img src="trabajos/mini-mercedes.webp" alt="" width="56" height="56"><img src="trabajos/mini-jeep.webp" alt="" width="56" height="56"></span><span><b>Porsche, Cybertruck y más</b><small>Mirá los trabajos reales ↓</small></span></a>
@@ -654,7 +654,7 @@ footer a{text-decoration:none}
         <div class="zone" data-in><span class="fee">+ ₡5 000</span><p><b>Cartago, Tres Ríos, Grecia</b> y alrededores</p></div>
         <div class="zone" data-in><span class="fee">+ ₡10 000</span><p><b>San Ramón, Orotina, Puriscal y Zarcero</b></p></div>
       </div>
-      <div class="hours" id="hours" data-in><span data-d="1-6">Lun a sáb · 6 am – 4 pm</span><span data-d="0">Dom · 8 am – 3 pm</span></div>
+      <div class="hours" id="hours" data-in><span data-d="1-6">Lun a sáb · 8 am – 4 pm</span><span data-d="0">Dom · 8 am – 3 pm</span></div>
     </div>
   </section>
 
@@ -759,7 +759,7 @@ footer a{text-decoration:none}
     var get = function(t){ var p = parts.find(function(x){return x.type===t}); return p ? p.value : ""; };
     var dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"));
     var mins = (parseInt(get("hour"),10)%24)*60 + parseInt(get("minute"),10);
-    var open = dow===0 ? [480,900] : [360,960];
+    var open = dow===0 ? [480,900] : [480,960];
     var st = document.getElementById("status"), tx = document.getElementById("status-t");
     var fmt = function(m){ var h=Math.floor(m/60); return (h>12?h-12:h) + (h>=12?" pm":" am"); };
     if (mins >= open[0] && mins < open[1]) { st.classList.add("open"); tx.textContent = "Atendiendo ahora · hoy hasta las " + fmt(open[1]); }
